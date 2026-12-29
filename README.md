@@ -8,6 +8,8 @@ VHS Revive Studio PRO records tapes from any DirectShow capture device, imports 
 
 *The picture in this screenshot is the sample project shown at first start. It illustrates the comparison view and is not a measured result.*
 
+![Languages: JavaScript 87.7%, CSS 9.3%, HTML 2.4%, Python 0.6%](docs/images/languages.svg)
+
 ## Contents
 
 - [Features](#features)
@@ -16,6 +18,7 @@ VHS Revive Studio PRO records tapes from any DirectShow capture device, imports 
 - [Quick start](#quick-start)
 - [AI models](#ai-models)
 - [Export formats](#export-formats)
+- [Built with](#built-with)
 - [Known limits](#known-limits)
 - [License](#license)
 
@@ -149,6 +152,19 @@ Every model keeps its own license. Licenses marked NC do not allow commercial us
 | AVI | HuffYUV lossless |
 | WebM | VP9 |
 | MPG | MPEG-2 for DVD |
+
+## Built with
+
+| Part | Language or technology |
+| --- | --- |
+| Capture, restoration and export engine | JavaScript (Node.js) |
+| Interface | JavaScript, HTML and CSS |
+| Desktop application | Electron |
+| Video processing | FFmpeg |
+| AI models | ONNX Runtime with DirectML |
+| Model conversion script | Python |
+
+The source code is not published in this repository, so GitHub does not show its own language statistics. The shares at the top of this page are measured on the size of the source files.
 
 ## Known limits
 
