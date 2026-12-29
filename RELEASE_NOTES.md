@@ -1,28 +1,33 @@
-# VHS Revive Studio PRO 1.0
+# VHS Revive Studio PRO 1.0.1
 
-First release. Capture analog video, import film scans, restore them with filters and AI models, and export to current formats.
+RF tape decoding, colorization, more AI models and better import of old video files.
 
-![VHS Revive Studio PRO](docs/images/restoration.png)
+![VHS Revive Studio PRO](https://raw.githubusercontent.com/Aaronstanley78/Revive-Studio-Pro/main/docs/images/restoration.png)
 
 ## Download
 
 | File | Size |
 | --- | --- |
-| `VHS_Revive_Studio_PRO_1.0_Portable.rar` | 250 MB |
+| `VHS_Revive_Studio_PRO_1.0.1_Portable.rar` | 250 MB |
 
-SHA-256: `55e73ce243912b73027fe284e1d5636fe2abbd23bfeb74be7e6a2d53d445b2ad`
+SHA-256: `f2e638af7cb079d121b9fc502ce3de335c66e4a77d5f50bc9010e60fa2ac02ec`
 
-Extract the folder with WinRAR or 7-Zip, then start `VHS Revive Studio PRO.exe`. Nothing is installed.
+Extract the folder with WinRAR or 7-Zip, then start `VHS Revive Studio PRO.exe`. Nothing is installed. To keep your settings and models from version 1.0, copy its `data-user` folder into the new folder.
 
-## What is included
+## New in this version
 
-- Capture from DirectShow devices such as Dazzle, Elgato, EasyCap, Hauppauge and Blackmagic, in FFV1, HuffYUV, Ut Video, ProRes, H.264 or MPEG-2
-- Film scan import (DPX, TIFF, PNG, JPEG, EXR) and frame-by-frame scanning
-- 25 restoration profiles for tape, disc and film, from VHS LP to 70 mm
-- Repair of dropouts, rainbows, color noise, dust, scratches, flicker, shake, faded color and sound
-- Seven AI models, and a library of 657 OpenModelDB models, 37 of which install with one click
-- Before and after playback, export queue and project files
-- Ten export formats, with NVIDIA, AMD and Intel hardware encoding
+- **RF decoding.** Opens the raw FM signal of a tape and turns it into a lossless video, with vhs-decode and tbc-tools. PAL and NTSC in color, SECAM and MESECAM in black and white. The decoder is a separate free download of 731 MB, started from the application.
+- **Signal sampling.** Shows the bandwidth and disk space of each sample rate, and makes smaller FLAC copies of RF captures.
+- **Colorization.** Adds plausible color to black-and-white film and video with DDColor, a separate download of 221 MB.
+- **More AI models.** The library now also lists restoration models found outside OpenModelDB, with their licenses and project pages.
+- **AVI, VOB, MPEG and WMV.** Each has its own filter in the open window. DVD titles in several VOB parts open as one video, and MPEG and Windows Media files now seek to the exact frame.
+- **Exact sections.** Exported sections start on the chosen frame.
+
+## Good to know
+
+- RF captures need special hardware connected inside the player. USB grabbers such as Dazzle cannot record them.
+- RF decoding is slow: expect many hours for a full tape.
+- The program is signed by Aaron Stanley with a self-signed certificate. Windows SmartScreen may still show a warning at the first start. Certificate thumbprint: `54F0CC8CFCC3E53C79AC6EEA2571A8070F1D112D`
 
 ## Requirements
 
@@ -30,17 +35,6 @@ Extract the folder with WinRAR or 7-Zip, then start `VHS Revive Studio PRO.exe`.
 - 8 GB of memory
 - A DirectX 12 graphics card is recommended for AI models
 - The Windows driver of your capture device
-
-## Good to know
-
-- The program is signed by Aaron Stanley with a self-signed certificate. Windows SmartScreen may still show a warning at the first start. Certificate thumbprint: `54F0CC8CFCC3E53C79AC6EEA2571A8070F1D112D`
-- Close other video software before capturing: a device can only be used by one program at a time.
-- AI models run on paused frames and on export, not during playback.
-- FireWire deck control is not included.
-
-## Reporting a problem
-
-Open an issue with your Windows version, graphics card, capture device and the message shown by the program.
 
 ## License
 

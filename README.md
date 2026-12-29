@@ -1,6 +1,6 @@
 # VHS Revive Studio PRO
 
-Capture and restoration for analog video and film, on Windows. Version 1.0.
+Capture and restoration for analog video and film, on Windows. Version 1.0.1.
 
 VHS Revive Studio PRO records tapes from any DirectShow capture device, imports film scans, repairs the damage of age, enlarges the picture with AI models from [OpenModelDB](https://openmodeldb.info/), and exports to current formats.
 
@@ -8,7 +8,7 @@ VHS Revive Studio PRO records tapes from any DirectShow capture device, imports 
 
 *The picture in this screenshot is the sample project shown at first start. It illustrates the comparison view and is not a measured result.*
 
-![Languages: JavaScript 87.7%, CSS 9.3%, HTML 2.4%, Python 0.6%](docs/images/languages.svg)
+![Languages: JavaScript 89.9%, CSS 7.7%, HTML 2.0%, Python 0.5%](docs/images/languages.svg)
 
 ## Contents
 
@@ -43,6 +43,18 @@ VHS Revive Studio PRO records tapes from any DirectShow capture device, imports 
 
 ![Film scan view](docs/images/film-scan.png)
 
+### RF decoding
+
+- Turns the raw FM signal of a tape, sampled at the video heads, into a lossless video with [vhs-decode](https://github.com/oyvindln/vhs-decode) and tbc-tools
+- Shows the bandwidth and disk space for each sample rate, following the [Signal Sampling guide](https://github.com/oyvindln/vhs-decode/wiki/Signal-Sampling), and makes smaller FLAC copies behind a low-pass filter
+- Tape formats: VHS, S-VHS, S-VHS ET, Betamax, SuperBeta, Video8, Hi8, U-matic, Video 2000, Philips VCR, EIAJ, 1-inch Type B and C, 2-inch Quadruplex
+- Input files: FLAC, LDF, LDS, U8, R8, S16, R16 and U16
+- The decoder is a separate free download of 731 MB, installed from the application
+
+RF captures need special hardware, such as a CX card, MISRC or Domesday Duplicator, connected inside the player. USB grabbers such as Dazzle cannot record them.
+
+![RF decode view](docs/images/rf-decode.png)
+
 ### Restoration
 
 - Noise reduction with three methods: balanced, non-local means and temporal
@@ -73,13 +85,16 @@ VHS Revive Studio PRO records tapes from any DirectShow capture device, imports 
 | Professional tape | U-matic, Betacam, Betacam SP, MII, DVCAM, 1-inch Type C, 2-inch Quadruplex, EIAJ |
 | Disc | LaserDisc, CED, DVD, VCD |
 | Film | Standard 8, Super 8, Single 8, 9.5 mm, 16 mm, Super 16, 17.5 mm, 28 mm, 35 mm, 65 / 70 mm, Kinescope |
-| Files | Most video files, including MPG, VOB, AVI, DV, MOV, MP4, MKV, TS, WMV and MXF |
+| Files | AVI, VOB, MPEG (MPG, MPE, M1V, M2V, DAT), WMV, ASF, DV, MOV, MP4, MKV, TS, MXF and most others |
+| RF captures | FLAC, LDF, LDS, U8, R8, S16, R16, U16 |
+
+A DVD title split into several files (`VTS_01_1.VOB`, `VTS_01_2.VOB` and so on) opens as one video. Copy-protected discs are not supported.
 
 The software records what a player or scanner delivers. Each format still needs a matching player, or a scanner for film.
 
 ## Installation
 
-1. Download `VHS_Revive_Studio_PRO_1.0_Portable.rar` from the Releases page.
+1. Download `VHS_Revive_Studio_PRO_1.0.1_Portable.rar` from the Releases page.
 2. Extract the whole folder to a place where you may write, such as Documents.
 3. Start `VHS Revive Studio PRO.exe`.
 
@@ -140,6 +155,20 @@ pip install torch spandrel onnx
 python tools/convert_to_onnx.py model.pth
 ```
 
+### Models from other sources
+
+The library also lists models found outside OpenModelDB, under **Beyond OpenModelDB**:
+
+| Model | Use | License | In the application |
+| --- | --- | --- | --- |
+| DDColor Tiny | Colorizes black-and-white film and video | Apache-2.0 | One-click install |
+| VHSRestoration (ARENet) | Trained on simulated VHS damage | MIT | Link to the project |
+| Analog Video Restoration, TAPE | Severe tape mistracking | MIT, CC BY-NC 4.0 | Link to the project |
+| DART | Archival film | MIT | Link to the project |
+| Real-ESRGAN, SCUNet, BSRGAN | Upscaling and denoising of real footage | BSD-3-Clause, Apache-2.0 | Link to the project |
+
+Linked projects are published as PyTorch weights or research code and do not run inside the application as they are.
+
 Every model keeps its own license. Licenses marked NC do not allow commercial use.
 
 ## Export formats
@@ -171,6 +200,9 @@ The source code is not published in this repository, so GitHub does not show its
 - AI models are not applied during playback. They run on paused frames and on export.
 - AI export is slow without a dedicated graphics card.
 - Deck control over FireWire is not included. DV tapes can be recorded through a driver that exposes them as a DirectShow device, or transferred with another tool and opened here.
+- RF decoding of SECAM and MESECAM tapes gives a black-and-white picture. HiFi sound is not decoded from RF; a separate sound file can be added.
+- RF decoding is slow: expect many hours for a full tape.
+- Colors added by DDColor are a guess, not the original ones.
 - Copy-protected tapes and discs are not supported.
 - No software can recover detail that the tape never held. AI models may invent texture, so keep the original capture.
 

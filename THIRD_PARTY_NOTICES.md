@@ -12,6 +12,16 @@ VHS Revive Studio PRO is copyright (c) 2026 Aaron Stanley, all rights reserved. 
 
 FFmpeg is a separate, unmodified program that VHS Revive Studio PRO starts. You may replace it with your own build in `resources/app/bin/ffmpeg`. The catalog was adapted from the OpenModelDB database on 2026-12-28: selected fields, shortened descriptions and usage labels.
 
+## Optional downloads
+
+These are not part of the package. The application downloads them from their publishers when you ask for them.
+
+| Component | License | Source |
+| --- | --- | --- |
+| vhs-decode 0.4.0 | GPL-3.0 | https://github.com/oyvindln/vhs-decode |
+| tbc-tools 3.3.4 | GPL-3.0, with libraries under their own licenses (see the LICENSES folder it installs) | https://github.com/harrypm/tbc-tools |
+| DDColor Tiny, ONNX file published by the VapourBox project | Apache-2.0 | https://github.com/piddnad/DDColor, https://github.com/StuartCameronCode/VapourBox |
+
 License texts are in the `licenses` folder.
 
 ## Included AI models
