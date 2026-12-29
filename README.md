@@ -16,7 +16,6 @@ VHS Revive Studio PRO records tapes from any DirectShow capture device, imports 
 - [Quick start](#quick-start)
 - [AI models](#ai-models)
 - [Export formats](#export-formats)
-- [Building from source](#building-from-source)
 - [Known limits](#known-limits)
 - [License](#license)
 
@@ -85,7 +84,13 @@ Nothing is installed. Settings and downloaded models stay in the `data-user` fol
 
 **Requirements:** Windows 10 or 11, 64-bit, 8 GB of memory. A DirectX 12 graphics card is recommended for AI models. Lossless capture of standard-definition video takes roughly 30 GB per hour.
 
-The program is not digitally signed, so Windows SmartScreen may show a warning at the first start.
+### Digital signature
+
+`VHS Revive Studio PRO.exe` is signed by Aaron Stanley with a self-signed certificate. Windows does not know this certificate, so SmartScreen may show a warning at the first start. To check the file, open its Properties, then Digital Signatures, and compare the certificate thumbprint:
+
+`54F0CC8CFCC3E53C79AC6EEA2571A8070F1D112D`
+
+A changed or missing signature means the file is not the official one.
 
 ## Quick start
 
@@ -118,14 +123,14 @@ Included:
 | Model | Use | Author | License |
 | --- | --- | --- | --- |
 | VHS2HD | VHS restoration and 2x upscaling | asterixcool | CC BY-SA 4.0 |
-| Archiver Medium, Soft, Rough | Film grain and dirt | Loganavter | MIT |
-| Archiver RGB | Color film | Loganavter | MIT |
-| Archiver AntiLines | Film scratches and lines | Loganavter | MIT |
+| Archiver Medium, Soft, Rough | Grain and dirt on old animation film | Loganavter | MIT |
+| Archiver RGB | Color noise on old animation film | Loganavter | MIT |
+| Archiver AntiLines | Scratches and lines on old animation film | Loganavter | MIT |
 | DeNoise RealPLKSR OTF | Photographic noise | Helaman | CC BY 4.0 |
 
 ![AI Model Library](docs/images/model-library.png)
 
-The AI Model Library lists 657 OpenModelDB models. Of these, 37 are published as ONNX files with a direct link and install with one click, and each download is checked against the checksum published by OpenModelDB. Most of the others are PyTorch files. Convert them, then use **Import ONNX Model**:
+The AI Model Library lists 657 OpenModelDB models. Of these, 37 are published as ONNX files with a direct link and install with one click, and each download is checked against the checksum published by OpenModelDB. Most of the others are PyTorch files. Convert them with the script in the `tools` folder of the portable version, then use **Import ONNX Model**:
 
 ```
 pip install torch spandrel onnx
@@ -145,32 +150,6 @@ Every model keeps its own license. Licenses marked NC do not allow commercial us
 | WebM | VP9 |
 | MPG | MPEG-2 for DVD |
 
-## Building from source
-
-Requires Windows 10 or 11 and Node.js 22 or later.
-
-```
-npm install
-npm run setup
-npm start
-```
-
-`npm run setup` downloads FFmpeg and checks it against the published checksum.
-
-| Command | Purpose |
-| --- | --- |
-| `npm test` | Runs the engine tests on synthetic tape and film clips |
-| `npm run build` | Creates the portable folder in `dist` |
-
-| Folder | Content |
-| --- | --- |
-| `core` | Capture, filter graphs, AI engine and export |
-| `renderer` | Interface |
-| `data` | OpenModelDB catalog snapshot |
-| `models` | Included ONNX models |
-| `tools` | Setup, build and model conversion |
-| `test` | Engine tests |
-
 ## Known limits
 
 - AI models are not applied during playback. They run on paused frames and on export.
@@ -181,6 +160,14 @@ npm start
 
 ## License
 
-VHS Revive Studio PRO is released under the [GNU General Public License, version 3 or later](LICENSE). Components and models are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright (c) 2026 Aaron Stanley. All rights reserved.
 
-Device and format names belong to their respective owners. This project is not affiliated with them.
+VHS Revive Studio PRO is proprietary software. The official version is free to use, for personal and professional work. Without written authorization from Aaron Stanley, it is prohibited to:
+
+- copy, redistribute, mirror or sell the software
+- modify it or add functions to it
+- create or distribute a fork or a derivative work
+
+The full terms are in [LICENSE](LICENSE). To request authorization, open an issue in this repository.
+
+Third-party components and AI models keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Device and format names belong to their respective owners. This project is not affiliated with them.
